@@ -39,6 +39,7 @@ LV_IMG_DECLARE(ui_img_settings_png);    // assets/settings.png
 LV_IMG_DECLARE(ui_img_brand_awareness_png);    // assets/brand_awareness.png
 LV_IMG_DECLARE(ui_img_no_sound_png);    // assets/no_sound.png
 LV_IMG_DECLARE(ui_img_record_png);    // assets/record.png
+LV_IMG_DECLARE(ui_img_cast_png);    // assets/cast.png
 LV_IMG_DECLARE(ui_img_pause_png);    // assets/pause.png
 LV_IMG_DECLARE(ui_img_play_png);    // assets/play.png
 LV_IMG_DECLARE(ui_img_stop_png);    // assets/stop.png

@@ -323,6 +323,7 @@
     <ClInclude Include="Library\CommonData\CommonData.h" />
     <ClInclude Include="Library\CommonData\CommonDataType.h" />
     <ClInclude Include="Library\CommonLibrary.h" />
+    <ClInclude Include="Library\LiveStreamConfig.h" />
     <ClInclude Include="Library\SystemConfig.h" />
     <ClInclude Include="Library\VideoInfoData.h" />
     <ClInclude Include="lv_conf.h" />
@@ -396,6 +397,7 @@
     <None Include="$(MSBuildThisFileDirectory)..\LvglPlatform\lvgl\src\libs\lz4\LICENSE" />
     <None Include="$(MSBuildThisFileDirectory)..\LvglPlatform\lvgl\src\libs\thorvg\add_lvgl_if.sh" />
     <None Include="$(MSBuildThisFileDirectory)..\LvglPlatform\lvgl\src\others\fragment\README.md" />
+    <None Include="..\Build\live_stream\livestream_conf.ini" />
     <None Include="..\Build\system_conf.ini" />
     <None Include="..\Build\videoinfo_data.ini" />
   </ItemGroup>
@@ -743,6 +745,7 @@
     <ClCompile Include="ui\images\ui_img_backspace_png.c" />
     <ClCompile Include="ui\images\ui_img_brand_awareness_png.c" />
     <ClCompile Include="ui\images\ui_img_cancel_png.c" />
+    <ClCompile Include="ui\images\ui_img_cast_png.c" />
     <ClCompile Include="ui\images\ui_img_check_circle_png.c" />
     <ClCompile Include="ui\images\ui_img_check_png.c" />
     <ClCompile Include="ui\images\ui_img_cloud_upload_png.c" />

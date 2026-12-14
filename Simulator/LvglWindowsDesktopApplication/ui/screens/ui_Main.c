@@ -319,6 +319,9 @@ void ui_Main_screen_init(void)
     lv_obj_set_style_border_color(ui_btnRec, lv_color_hex(0xFFFFFF), LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_border_opa(ui_btnRec, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_border_width(ui_btnRec, 1, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_color(ui_btnRec, lv_color_hex(0x00FF00), LV_PART_MAIN | LV_STATE_CHECKED);
+    lv_obj_set_style_bg_opa(ui_btnRec, 255, LV_PART_MAIN | LV_STATE_CHECKED);
+    lv_obj_set_style_bg_image_src(ui_btnRec, &ui_img_cast_png, LV_PART_MAIN | LV_STATE_CHECKED);
 
     ui_btnPause = lv_button_create(ui_Panel2);
     lv_obj_set_width(ui_btnPause, 80);

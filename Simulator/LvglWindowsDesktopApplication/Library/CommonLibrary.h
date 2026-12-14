@@ -272,6 +272,7 @@ namespace common_lib
     std::wstring GetFullPath(std::wstring file); // Gets absolute path of a file in application directory
     std::wstring GetSystemPath(); // Gets the application's base directory
     std::string ExecuteCMD(std::string cmd); // Executes a shell command and returns output
+    bool IsLiveStreamModeOn(); // Check live stream mode is ON or not
 }
 
 #endif // !_COMMON_LIBRARY_H

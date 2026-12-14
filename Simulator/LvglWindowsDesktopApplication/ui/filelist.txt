@@ -14,6 +14,7 @@ images/ui_img_settings_png.c
 images/ui_img_brand_awareness_png.c
 images/ui_img_no_sound_png.c
 images/ui_img_record_png.c
+images/ui_img_cast_png.c
 images/ui_img_pause_png.c
 images/ui_img_play_png.c
 images/ui_img_stop_png.c

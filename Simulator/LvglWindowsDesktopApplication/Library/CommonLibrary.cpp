@@ -4,6 +4,7 @@
 #include <sstream>
 #include "CommonLibrary.h"
 #include "CommonData.h"
+#include "LiveStreamConfig.h"
 
 
 namespace config_lib
@@ -214,5 +215,16 @@ namespace common_lib
         }
 
         return result;
+    }
+
+    // Check live stream mode is ON or not
+    bool IsLiveStreamModeOn()
+    {
+        if (config_lib::GetUShortConfig(LIVESTREAM_SECTION, LIVESTREAM_MODE, LIVESTREAM_CONFIG) == 1)
+        {
+            return true;
+        }
+
+        return false;
     }
 }

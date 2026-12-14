@@ -177,6 +177,16 @@ MainScreen::MainScreen(SCREEN_NAME screen) : BaseScreen(screen)
 
             system_data::FreeUSBStorage.SetValue(storage_lib::GetDriveFreeStorage(listExtDrive[currentExtIndex].letter));
         }
+
+        // Check live stream mode is ON or not
+        if (common_lib::IsLiveStreamModeOn())
+        {
+            lv_obj_add_state(ui_btnRec, LV_STATE_CHECKED);
+        }
+        else
+        {
+            lv_obj_remove_state(ui_btnRec, LV_STATE_CHECKED);
+        }
         }, TIMECYCLE_1SEC, nullptr);
 }
 

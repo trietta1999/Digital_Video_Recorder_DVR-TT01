@@ -3,6 +3,7 @@
 #include "CommonData.h"
 #include "CommonLibrary.h"
 #include "VideoInfoData.h"
+#include "LiveStreamConfig.h"
 
 namespace videorecord_lib
 {
@@ -166,9 +167,18 @@ namespace videorecord_lib
         if (screenName == RECORD_SCREENNAME)
         {
             // Record: Use PowerShell to launch FFmpeg script and set specific window title
-            swprintf_s(outputPath, L"%s\\video_data\\%s", common_lib::GetSystemPath().c_str(), common_lib::ConvertStringToWString(videoID).c_str());
-            swprintf_s(param, L"$host.UI.RawUI.WindowTitle = \\\"%s\\\";cd \\\"%s\\\";.\\record.bat \\\"%s\\\" \\\"%s\\\\video.mp4\\\"", RECORD_PROCESSNAME, common_lib::GetFullPath(SCRIPT_DIRECTORY).c_str(), RECORD_SCREENNAME, outputPath);
-            ::ShellExecute(NULL, L"open", L"powershell", param, common_lib::GetFullPath(SCRIPT_DIRECTORY).c_str(), SW_SHOW);
+            if (!common_lib::IsLiveStreamModeOn())
+            {
+                swprintf_s(outputPath, L"%s\\video_data\\%s", common_lib::GetSystemPath().c_str(), common_lib::ConvertStringToWString(videoID).c_str());
+                swprintf_s(param, L"$host.UI.RawUI.WindowTitle = \\\"%s\\\";cd \\\"%s\\\";.\\record.bat \\\"%s\\\" \\\"%s\\\\video.mp4\\\"", RECORD_PROCESSNAME, common_lib::GetFullPath(SCRIPT_DIRECTORY).c_str(), RECORD_SCREENNAME, outputPath);
+                ::ShellExecute(NULL, L"open", L"powershell", param, common_lib::GetFullPath(SCRIPT_DIRECTORY).c_str(), SW_SHOW);
+            }
+            else
+            {
+                swprintf_s(outputPath, L"%s%s", config_lib::GetWStringConfig(LIVESTREAM_SECTION, LIVESTREAM_URL, LIVESTREAM_CONFIG).c_str(), config_lib::GetWStringConfig(LIVESTREAM_SECTION, LIVESTREAM_KEY, LIVESTREAM_CONFIG).c_str());
+                swprintf_s(param, L"$host.UI.RawUI.WindowTitle = \\\"%s\\\";cd \\\"%s\\\";.\\livestream.bat \\\"%s\\\" \\\"%s\\\"", RECORD_PROCESSNAME, common_lib::GetFullPath(SCRIPT_DIRECTORY).c_str(), RECORD_SCREENNAME, outputPath);
+                ::ShellExecute(NULL, L"open", L"powershell", param, common_lib::GetFullPath(SCRIPT_DIRECTORY).c_str(), SW_SHOW);
+            }
         }
         else if (screenName == PLAY_SCREENNAME)
         {
