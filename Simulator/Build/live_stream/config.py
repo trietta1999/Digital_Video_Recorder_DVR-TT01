@@ -54,7 +54,7 @@ class Handler(SimpleHTTPRequestHandler):
 if __name__ == "__main__":
     os.chdir(BASE_DIR)
 
-    server = HTTPServer(("127.0.0.1", 1235), Handler)
+    server = HTTPServer(("0.0.0.0", 1235), Handler)
 
-    print("Server running at http://127.0.0.1:1235")
+    print("Server running at http://0.0.0.0:1235")
     server.serve_forever()

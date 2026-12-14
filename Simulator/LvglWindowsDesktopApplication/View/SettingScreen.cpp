@@ -177,11 +177,6 @@ void SettingScreen::InitNetworkSetting()
     auto& dropNetworkTypeInfo = dropdownlist_lib::GetDropdownInfo(DROPDOWNLIST_NAME::DD_NETWORK_TYPE);
     dropNetworkTypeInfo.options = network_lib::CreateNetworkTypeDropdownOptions();
 
-    dropdownlist_lib::UpdateDropdownList({
-        DROPDOWNLIST_NAME::DD_NETWORK_TYPE,
-        DROPDOWNLIST_NAME::DD_SSID,
-        });
-
     if (temp_data::NetworkType.GetValue() >= network_lib::listLanInfo.size())
     {
         temp_data::NetworkType.SetValue(0);
@@ -199,6 +194,11 @@ void SettingScreen::InitNetworkSetting()
     // Initialize Dukto server address display from packed data
     auto strIP = network_lib::CalculateIPStrFromCombinedNum(temp_data::DuktoIPPart12.GetValue(), temp_data::DuktoIPPart34.GetValue());
     temp_data::DuktoIP.SetValue(strIP);
+
+    dropdownlist_lib::UpdateDropdownList({
+        DROPDOWNLIST_NAME::DD_NETWORK_TYPE,
+        DROPDOWNLIST_NAME::DD_SSID,
+        });
 }
 
 void SettingScreen::OnClickCancel(lv_event_t* event)
