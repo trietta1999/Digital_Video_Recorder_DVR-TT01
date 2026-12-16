@@ -7,3 +7,4 @@ start ..\ffmpeg\bin\ffplay -i udp://127.0.0.1:1234 -window_title %1 -fflags nobu
 -map "[out1]" -map 0:a -c:v h264_qsv -preset veryfast -b:v 10M -c:a aac -b:a 128k -f flv %2 ^
 -map "[out2]" -c:v h264_qsv -preset veryfast -f mpegts -omit_video_pes_length 1 udp://127.0.0.1:1234
 del ..\record.lock
+del %2

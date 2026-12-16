@@ -57,6 +57,20 @@ namespace videorecord_lib
 #endif
     }
 
+    // Test live stream URL is available or not
+    static bool IsLiveStreamConnected(std::string cmd)
+    {
+        std::string output = common_lib::ExecuteCMD(cmd);
+
+        // Just check for any active connection
+        if (output.find("SUCCESS") != std::string::npos)
+        {
+            return true;
+        }
+
+        return false;
+    }
+
     // Prevents the system cursor from entering a specific screen region
     static void RestrictCursorFromArea(POINT pt, SIZE sz)
     {
@@ -162,6 +176,7 @@ namespace videorecord_lib
         wchar_t param[MAX_CHARS] = { 0 };
         wchar_t scriptPath[MAX_CHARS] = { 0 };
         wchar_t outputPath[MAX_CHARS] = { 0 };
+        bool isSuccess = false;
 
         // Determine launch parameters based on operation type
         if (screenName == RECORD_SCREENNAME)
@@ -172,12 +187,23 @@ namespace videorecord_lib
                 swprintf_s(outputPath, L"%s\\video_data\\%s", common_lib::GetSystemPath().c_str(), common_lib::ConvertStringToWString(videoID).c_str());
                 swprintf_s(param, L"$host.UI.RawUI.WindowTitle = \\\"%s\\\";cd \\\"%s\\\";.\\record.bat \\\"%s\\\" \\\"%s\\\\video.mp4\\\"", RECORD_PROCESSNAME, common_lib::GetFullPath(SCRIPT_DIRECTORY).c_str(), RECORD_SCREENNAME, outputPath);
                 ::ShellExecute(NULL, L"open", L"powershell", param, common_lib::GetFullPath(SCRIPT_DIRECTORY).c_str(), SW_SHOW);
+
+                isSuccess = true;
             }
             else
             {
                 swprintf_s(outputPath, L"%s%s", config_lib::GetWStringConfig(LIVESTREAM_SECTION, LIVESTREAM_URL, LIVESTREAM_CONFIG).c_str(), config_lib::GetWStringConfig(LIVESTREAM_SECTION, LIVESTREAM_KEY, LIVESTREAM_CONFIG).c_str());
-                swprintf_s(param, L"$host.UI.RawUI.WindowTitle = \\\"%s\\\";cd \\\"%s\\\";.\\livestream.bat \\\"%s\\\" \\\"%s\\\"", RECORD_PROCESSNAME, common_lib::GetFullPath(SCRIPT_DIRECTORY).c_str(), RECORD_SCREENNAME, outputPath);
-                ::ShellExecute(NULL, L"open", L"powershell", param, common_lib::GetFullPath(SCRIPT_DIRECTORY).c_str(), SW_SHOW);
+                swprintf_s(scriptPath, L"%s\\test_livestream.bat %s %s", SCRIPT_DIRECTORY, common_lib::GetFullPath(SCRIPT_DIRECTORY).c_str(), outputPath);
+
+                // Test live stream URL is available or not
+                if (IsLiveStreamConnected(common_lib::ConvertWStringToString(scriptPath)))
+                {
+                    ::Sleep(TIMECYCLE_1SEC * 60); // Waiting for the server to end the previous test session
+                    swprintf_s(param, L"$host.UI.RawUI.WindowTitle = \\\"%s\\\";cd \\\"%s\\\";.\\livestream.bat \\\"%s\\\" \\\"%s\\\"", RECORD_PROCESSNAME, common_lib::GetFullPath(SCRIPT_DIRECTORY).c_str(), RECORD_SCREENNAME, outputPath);
+                    ::ShellExecute(NULL, L"open", L"powershell", param, common_lib::GetFullPath(SCRIPT_DIRECTORY).c_str(), SW_SHOW);
+
+                    isSuccess = true;
+                }
             }
         }
         else if (screenName == PLAY_SCREENNAME)
@@ -187,6 +213,8 @@ namespace videorecord_lib
             swprintf_s(param, L"\"%s\" \"%s\"", PLAY_SCREENNAME, outputPath);
             swprintf_s(scriptPath, L"%s\\play.bat", SCRIPT_DIRECTORY);
             ::ShellExecute(NULL, L"open", common_lib::GetFullPath(scriptPath).c_str(), param, common_lib::GetFullPath(SCRIPT_DIRECTORY).c_str(), SW_HIDE);
+
+            isSuccess = true;
         }
         else if (screenName == REVIEW_SCREENNAME)
         {
@@ -194,10 +222,15 @@ namespace videorecord_lib
             swprintf_s(param, L"\"%s\"", REVIEW_SCREENNAME);
             swprintf_s(scriptPath, L"%s\\review.bat", SCRIPT_DIRECTORY);
             ::ShellExecute(NULL, L"open", common_lib::GetFullPath(scriptPath).c_str(), param, common_lib::GetFullPath(SCRIPT_DIRECTORY).c_str(), SW_HIDE);
+
+            isSuccess = true;
         }
 
         // Wait for the OS to create the window so we can grab the handle
-        extHwnd = Wait(screenName);
+        if (isSuccess)
+        {
+            extHwnd = Wait(screenName);
+        }
 
         // Map the LVGL object's coordinates to screen coordinates
         point = { lv_obj_get_x(wnd), lv_obj_get_y(wnd) };
